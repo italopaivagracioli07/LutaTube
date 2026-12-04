@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="LT: acompanhe vídeos, técnicas e grandes momentos do mundo das lutas.">
+  <title>LT Fight</title>
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="LT início">
+      <span class="brand-symbol">LT</span>
+      <span class="brand-name">LT FIGHT</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a class="nav-link active" href="#inicio">Início</a>
+      <a class="nav-link" href="#videos">Explorar</a>
+      <a class="nav-link" href="#modalidades">Modalidades</a>
+    </nav>
+    <button class="profile-button" id="profileBtn" type="button">
+      <span class="profile-icon">LT</span><span>Minha conta</span>
+    </button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> A CASA DOS FÃS DE LUTA</span>
+        <h1>ENTRE NO<br><em>COMBATE.</em></h1>
+        <p>O universo das lutas em um só lugar.</p>
+        <a class="primary-button" href="#videos">Explorar vídeos <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-ring"></div><div class="hero-glow"></div>
+        <div class="hero-monogram">LT</div>
+        <div class="hero-stamp">FIGHT<br>CLUB <b>•</b> 2026</div>
+        <div class="hero-caption">DISCIPLINA.</div>
+      </div>
+      <div class="hero-bottom"><span>01 / 03</span><span class="hero-line"></span><span>SEU CANAL DE COMBATE</span></div>
+    </section>
+
+    <section class="toolbar" id="modalidades">
+      <div class="search-row">
+        <label class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="search" type="search" autocomplete="off" placeholder="Busque por luta, atleta ou modalidade..." aria-label="Pesquisar vídeos">
+          <button id="clear" class="clear-search" type="button" aria-label="Limpar pesquisa">×</button>
+        </label>
+        <button class="voice-button" id="voice" type="button" title="Pesquisar por voz" aria-label="Pesquisar por voz">🎙</button>
+      </div>
+      <div class="category-heading"><span>EXPLORE POR MODALIDADE</span><span class="category-rule"></span></div>
+      <nav class="categories" aria-label="Categorias">
+        <button class="chip active" type="button" aria-pressed="true" data-cat="Todos">Todas</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="MMA">MMA</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="Boxe">Boxe</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="Luta Livre">Luta livre</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="Muay Thai">Muay Thai</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="Anime">Anime</button>
+        <button class="chip" type="button" aria-pressed="false" data-cat="Outros">Outros</button>
+      </nav>
+    </section>
+
+    <section class="video-section" id="videos">
+      <div class="section-heading">
+        <div><span class="eyebrow">SELEÇÃO LT FIGHT</span><h2>EM <em>DESTAQUE</em></h2></div>
+        <span class="video-count" id="count">06 VÍDEOS</span>
+      </div>
+      <section class="video-grid" id="grid" aria-live="polite" aria-label="Lista de vídeos"></section>
+      <div class="add-panel">
+        <div><span class="add-kicker">FAÇA PARTE DA COMUNIDADE</span><h3>Tem um vídeo incrível?</h3><p>Compartilhe seu conteúdo com quem também vive o mundo das lutas.</p></div>
+        <button class="primary-button" id="addBtn" type="button">＋ Adicionar vídeo</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-symbol">LT<span>•</span></span><span class="brand-name">LT FIGHT</span></a>
+    <p>Feito para quem respeita a luta. <span>© 2026 LT Fight.</span></p>
+    <a href="#inicio" class="back-top">VOLTAR AO TOPO ↑</a>
+  </footer>
+
+  <div class="overlay" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+    <div class="dialog video-dialog">
+      <div class="dialog-head"><div><span class="eyebrow">LT FIGHT PLAYER</span><h2 id="videoTitle">Vídeo</h2></div><button class="close" data-close="videoModal" aria-label="Fechar">×</button></div>
+      <div class="player" id="player"><div class="player-placeholder">🥊<br>Selecione um vídeo para assistir.</div></div>
+      <p class="hint" id="videoHint">Conteúdo demonstrativo. Adicione um vídeo ou link para reproduzi-lo.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="dialog">
+      <div class="dialog-head"><div><span class="eyebrow">COMPARTILHE COM A GALERA</span><h2 id="addTitle">Adicionar vídeo</h2></div><button class="close" data-close="addModal" aria-label="Fechar">×</button></div>
+      <form class="form" id="addForm">
+        <label>Título do vídeo<input id="title" required maxlength="90" placeholder="Ex.: Melhores momentos do campeonato"></label>
+        <label>Canal ou atleta<input id="creator" maxlength="50" placeholder="Nome do canal"></label>
+        <label>Modalidade<select id="category" required><option value="">Selecione uma modalidade</option><option>MMA</option><option>Boxe</option><option>Luta Livre</option><option>Muay Thai</option><option>Anime</option><option>Outros</option></select></label>
+        <label>Arquivo de vídeo<input id="videoFile" type="file" accept="video/*"></label>
+        <div class="form-divider"><span>OU</span></div>
+        <label>Link do YouTube<input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."></label>
+        <button class="primary-button submit-button" type="submit">Publicar vídeo <span>↗</span></button>
+      </form>
+      <p class="hint">Arquivos selecionados do computador podem ser reproduzidos nesta sessão. Links do YouTube ficam salvos neste navegador. Para que todos vejam os vídeos pela internet, publique os arquivos em um serviço de hospedagem e use os links.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="dialog profile-dialog">
+      <div class="dialog-head"><div><span class="eyebrow">ÁREA DO FÃ</span><h2 id="profileTitle">Minha conta</h2></div><button class="close" data-close="profileModal" aria-label="Fechar">×</button></div>
+      <div class="profile-content"><div class="profile-big">LT</div><h3>Bem-vindo ao LT Fight</h3><p>Em uma próxima versão, você poderá criar seu perfil, seguir canais e salvar seus vídeos favoritos.</p><button class="primary-button" data-close="profileModal">Continuar explorando</button></div>
+    </div>
+  </div>
+  <script src="../javascript/script.js"></script>
+</body>
+</html>
